@@ -1,0 +1,7 @@
+# nonk8s
+apiVersion : v1
+kind : ConfigMap
+metadata:
+  name: eureka-cm
+  data:
+    eureka_service_address: "http://localhost:8761/eureka"

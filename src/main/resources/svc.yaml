@@ -1,0 +1,11 @@
+# nonk8s
+apiVersion: v1
+kind: Service
+metadata:
+  name: discoverService
+  spec :
+    selector :
+      app : discoverService
+      ports :
+      port : 80
+      targetPort: 8761

@@ -1,0 +1,53 @@
+# nonk8s - This line is a comment and is ignored by Kubernetes
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: productservicetest-deployment
+spec:
+  replicas: 4
+  selector:
+    # assigns labels to the pods for future selection
+    matchLabels:
+      app: productservicetest
+      version: v01
+  template:
+    metadata:
+      labels:
+        app: productservicetest
+        version: v01
+    spec:
+      containers:
+        - name: productservicetest-container
+          image: productservicetest
+          ports:
+            - containerPort: 9296
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: productservicetest-svc
+spec:
+  selector:
+    # This selector must match the pod labels in the deployment above
+    app: productservicetest
+  ports:
+    - port: 80
+      targetPort: 9296
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: productservicetest-lb
+spec:
+  selector:
+    app: productservicetest
+  ports:
+    - port: 80
+      targetPort: 9296
+      # 'name' is a field for the port itself, not the service spec overall
+      name: productservicetest
+  type: LoadBalancer # Added type LoadBalancer to justify the 'lb' name
